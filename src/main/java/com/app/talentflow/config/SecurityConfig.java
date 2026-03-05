@@ -41,7 +41,7 @@ public class SecurityConfig {
                         .permitAll()
                         .requestMatchers(
                                 "/api/auth/**",
-                                "/api/user/**"
+                                "/api/credentials/**"
                         )
                         .permitAll()
                         .anyRequest().authenticated())

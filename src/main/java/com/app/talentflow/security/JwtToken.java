@@ -20,8 +20,8 @@ public class JwtToken {
     @Value("${application.security.jwtSecret}")
     private String secret;
 
-    @Value("${aplication.security.jwtExpriration}")
-    private String expiration;
+    @Value("${application.security.jwtExpiration}")
+    private long expiration;
 
     public String generateToken(UserDetails user) {
         Map<String, Object> claims = new HashMap<>();
@@ -29,7 +29,7 @@ public class JwtToken {
         return buildToken(claims, user, expiration);
     }
 
-    private String buildToken(Map<String, Object> claims, UserDetails user, String expiration) {
+    private String buildToken(Map<String, Object> claims, UserDetails user, long expiration) {
         return Jwts.builder()
                 .claims(claims)
                 .subject(user.getUsername())
