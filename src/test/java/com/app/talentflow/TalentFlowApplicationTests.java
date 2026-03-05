@@ -1,0 +1,13 @@
+package com.app.talentflow;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class TalentFlowApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}
