@@ -1,8 +1,8 @@
 package com.app.talentflow.controllers;
 
 import com.app.talentflow.Services.Requisition.RequisitionService;
-import com.app.talentflow.dtos.requisition.RequisitionDto;
-import com.app.talentflow.dtos.requisition.RequisitionResponseDto;
+import com.app.talentflow.dtos.Requisition.RequisitionDto;
+import com.app.talentflow.dtos.Requisition.RequisitionResponseDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

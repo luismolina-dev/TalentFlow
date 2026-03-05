@@ -1,8 +1,8 @@
 package com.app.talentflow.Services.Requisition;
 
 import com.app.talentflow.Repositories.RequisitionRepository;
-import com.app.talentflow.dtos.requisition.RequisitionDto;
-import com.app.talentflow.dtos.requisition.RequisitionResponseDto;
+import com.app.talentflow.dtos.Requisition.RequisitionDto;
+import com.app.talentflow.dtos.Requisition.RequisitionResponseDto;
 import com.app.talentflow.entities.Requisition;
 import com.app.talentflow.mappers.RequisitionMapper;
 import org.springframework.stereotype.Service;
@@ -25,9 +25,9 @@ public class RequisitionServiceImpl implements RequisitionService {
 
         Requisition requisition = requisitionMapper.toEntity(requisitionDto);
 
-        requisitionRepository.save(requisition);
+        Requisition createdRequisition = requisitionRepository.save(requisition);
 
-        return requisitionMapper.toResponseDto(requisition);
+        return requisitionMapper.toResponseDto(createdRequisition);
     }
 
     @Override
@@ -37,9 +37,9 @@ public class RequisitionServiceImpl implements RequisitionService {
 
         requisitionMapper.updateRequisitionFromDto(requisitionDto, requisition);
 
-        requisitionRepository.save(requisition);
+        Requisition updatedRequisition = requisitionRepository.save(requisition);
 
-        return requisitionMapper.toResponseDto(requisition);
+        return requisitionMapper.toResponseDto(updatedRequisition);
     }
 
     @Override

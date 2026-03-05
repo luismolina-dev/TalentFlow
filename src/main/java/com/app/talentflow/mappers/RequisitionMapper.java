@@ -1,7 +1,7 @@
 package com.app.talentflow.mappers;
 
-import com.app.talentflow.dtos.requisition.RequisitionDto;
-import com.app.talentflow.dtos.requisition.RequisitionResponseDto;
+import com.app.talentflow.dtos.Requisition.RequisitionDto;
+import com.app.talentflow.dtos.Requisition.RequisitionResponseDto;
 import com.app.talentflow.entities.Requisition;
 import org.mapstruct.*;
 
