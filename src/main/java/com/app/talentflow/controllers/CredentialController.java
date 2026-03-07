@@ -26,7 +26,7 @@ public class CredentialController {
     }
 
     @PatchMapping("/{credentialId}")
-    public ResponseEntity<CredentialResponseDto> updateCredential(@PathVariable UUID credentialId, @RequestBody CredentialDto credentialDto) {
+    public ResponseEntity<CredentialResponseDto> updateCredential(@Valid @PathVariable UUID credentialId, @RequestBody CredentialDto credentialDto) {
         return ResponseEntity.ok(credentialService.updateCredential(credentialId, credentialDto));
     }
 

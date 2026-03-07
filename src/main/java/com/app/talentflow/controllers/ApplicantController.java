@@ -3,6 +3,7 @@ package com.app.talentflow.controllers;
 import com.app.talentflow.Services.Applicant.ApplicantService;
 import com.app.talentflow.dtos.Applicant.ApplicantDto;
 import com.app.talentflow.dtos.Applicant.ApplicantResponseDto;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,12 +20,12 @@ public class ApplicantController {
     }
 
     @PostMapping("/")
-    public ResponseEntity<ApplicantResponseDto> createApplicant(@RequestBody ApplicantDto applicantDto){
+    public ResponseEntity<ApplicantResponseDto> createApplicant(@Valid @RequestBody ApplicantDto applicantDto){
         return new ResponseEntity<>(applicantService.createApplicant(applicantDto), HttpStatus.CREATED);
     }
 
     @PatchMapping("/{applicantId}")
-    public ResponseEntity<ApplicantResponseDto> updateApplicant(@PathVariable UUID applicantId, @RequestBody ApplicantDto applicantDto){
+    public ResponseEntity<ApplicantResponseDto> updateApplicant(@Valid @PathVariable UUID applicantId, @RequestBody ApplicantDto applicantDto){
         return ResponseEntity.ok(applicantService.updateApplicant(applicantId, applicantDto));
     }
 

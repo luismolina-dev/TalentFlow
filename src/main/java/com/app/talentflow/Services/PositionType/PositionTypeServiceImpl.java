@@ -4,6 +4,7 @@ import com.app.talentflow.Repositories.PositionTypeRepository;
 import com.app.talentflow.dtos.PositionType.PositionTypeDto;
 import com.app.talentflow.dtos.PositionType.PositionTypeResponseDto;
 import com.app.talentflow.entities.PositionType;
+import com.app.talentflow.exceptions.ResourceNotFound;
 import com.app.talentflow.mappers.PositionTypeMapper;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +36,7 @@ public class PositionTypeServiceImpl implements PositionTypeService{
     public PositionTypeResponseDto updatePositionType(UUID id, PositionTypeDto positionTypeDto) {
 
         PositionType positionType = positionTypeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Position type not found"));
+                .orElseThrow(() -> new ResourceNotFound("Position type with id " + id + " not found"));
 
         positionTypeMapper.updatePositionTypeFromDto(positionTypeDto, positionType);
 
@@ -47,7 +48,7 @@ public class PositionTypeServiceImpl implements PositionTypeService{
     @Override
     public PositionTypeResponseDto getPositionTypeById(UUID id) {
         PositionType positionType = positionTypeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Position type not found"));
+                .orElseThrow(() -> new ResourceNotFound("Position type with id " + id + " not found"));
 
         return positionTypeMapper.toResponseDto(positionType);
     }
@@ -60,7 +61,7 @@ public class PositionTypeServiceImpl implements PositionTypeService{
     @Override
     public void deletePositionType(UUID id) {
         if (!positionTypeRepository.existsById(id)){
-            throw new RuntimeException("Position type not found");
+            throw new ResourceNotFound("Position type with id " + id + " not found");
         }
 
         positionTypeRepository.deleteById(id);

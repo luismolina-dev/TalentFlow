@@ -4,6 +4,7 @@ import com.app.talentflow.Repositories.RequisitionRepository;
 import com.app.talentflow.dtos.Requisition.RequisitionDto;
 import com.app.talentflow.dtos.Requisition.RequisitionResponseDto;
 import com.app.talentflow.entities.Requisition;
+import com.app.talentflow.exceptions.ResourceNotFound;
 import com.app.talentflow.mappers.RequisitionMapper;
 import org.springframework.stereotype.Service;
 
@@ -33,7 +34,7 @@ public class RequisitionServiceImpl implements RequisitionService {
     @Override
     public RequisitionResponseDto updateRequisition(UUID requisitionId, RequisitionDto requisitionDto) {
         Requisition requisition = requisitionRepository.findById(requisitionId)
-                .orElseThrow(() -> new RuntimeException("Requisition not found"));
+                .orElseThrow(() -> new ResourceNotFound("Requisition with id " + requisitionId + " not found"));
 
         requisitionMapper.updateRequisitionFromDto(requisitionDto, requisition);
 
@@ -46,7 +47,7 @@ public class RequisitionServiceImpl implements RequisitionService {
     public RequisitionResponseDto getRequisitionById(UUID requisitionId) {
 
         Requisition requisition = requisitionRepository.findById(requisitionId)
-                .orElseThrow(() -> new RuntimeException("Requisition not found"));
+                .orElseThrow(() -> new ResourceNotFound("Requisition with id " + requisitionId + " not found"));
 
         return requisitionMapper.toResponseDto(requisition);
     }
@@ -54,7 +55,7 @@ public class RequisitionServiceImpl implements RequisitionService {
     @Override
     public void deleteRequisition(UUID requisitionId) {
         if (!requisitionRepository.existsById(requisitionId)){
-            throw new RuntimeException("Requisition not found");
+            throw new ResourceNotFound("Requisition with id " + requisitionId + " not found");
         }
 
         requisitionRepository.deleteById(requisitionId);
