@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -31,6 +32,11 @@ public class PositionTypeController {
     @GetMapping("/{positionTypeId}")
     public ResponseEntity<PositionTypeResponseDto> getPositionTypeById(@PathVariable UUID positionTypeId) {
         return ResponseEntity.ok(positionTypeService.getPositionTypeById(positionTypeId));
+    }
+
+    @GetMapping("/")
+    public ResponseEntity<List<PositionTypeResponseDto>> getAllPositionTypes() {
+        return ResponseEntity.ok(positionTypeService.getAllPositionTypes());
     }
 
     @DeleteMapping("/{positionTypeId}")

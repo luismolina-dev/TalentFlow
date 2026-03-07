@@ -3,10 +3,11 @@ package com.app.talentflow.Services.PositionType;
 import com.app.talentflow.Repositories.PositionTypeRepository;
 import com.app.talentflow.dtos.PositionType.PositionTypeDto;
 import com.app.talentflow.dtos.PositionType.PositionTypeResponseDto;
-import com.app.talentflow.entities.position_type;
+import com.app.talentflow.entities.PositionType;
 import com.app.talentflow.mappers.PositionTypeMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -22,9 +23,9 @@ public class PositionTypeServiceImpl implements PositionTypeService{
 
     @Override
     public PositionTypeResponseDto createPositionType(PositionTypeDto positionTypeDto) {
-        position_type position = positionTypeMapper.toEntity(positionTypeDto);
+        PositionType position = positionTypeMapper.toEntity(positionTypeDto);
 
-        position_type createdPosition = positionTypeRepository.save(position);
+        PositionType createdPosition = positionTypeRepository.save(position);
 
         return positionTypeMapper.toResponseDto(createdPosition);
     }
@@ -32,22 +33,27 @@ public class PositionTypeServiceImpl implements PositionTypeService{
     @Override
     public PositionTypeResponseDto updatePositionType(UUID id, PositionTypeDto positionTypeDto) {
 
-        position_type positionType = positionTypeRepository.findById(id)
+        PositionType positionType = positionTypeRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Position type not found"));
 
         positionTypeMapper.updatePositionTypeFromDto(positionTypeDto, positionType);
 
-        position_type updatedPosition = positionTypeRepository.save(positionType);
+        PositionType updatedPosition = positionTypeRepository.save(positionType);
 
         return positionTypeMapper.toResponseDto(updatedPosition);
     }
 
     @Override
     public PositionTypeResponseDto getPositionTypeById(UUID id) {
-        position_type positionType = positionTypeRepository.findById(id)
+        PositionType positionType = positionTypeRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Position type not found"));
 
         return positionTypeMapper.toResponseDto(positionType);
+    }
+
+    @Override
+    public List<PositionTypeResponseDto> getAllPositionTypes() {
+        return positionTypeRepository.findAll().stream().map(positionTypeMapper::toResponseDto).toList();
     }
 
     @Override

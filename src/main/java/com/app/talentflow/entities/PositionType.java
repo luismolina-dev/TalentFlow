@@ -16,7 +16,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class position_type {
+public class PositionType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

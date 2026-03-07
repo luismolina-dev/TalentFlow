@@ -1,7 +1,7 @@
 package com.app.talentflow.mappers;
 
 import com.app.talentflow.dtos.PositionType.PositionTypeResponseDto;
-import com.app.talentflow.entities.position_type;
+import com.app.talentflow.entities.PositionType;
 import com.app.talentflow.dtos.PositionType.PositionTypeDto;
 import org.mapstruct.*;
 
@@ -9,10 +9,10 @@ import org.mapstruct.*;
 public interface PositionTypeMapper {
 
     @Mapping(target = "id", ignore = true)
-    position_type toEntity(PositionTypeDto positionTypeDto);
+    PositionType toEntity(PositionTypeDto positionTypeDto);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updatePositionTypeFromDto(PositionTypeDto dto, @MappingTarget position_type positionType);
+    void updatePositionTypeFromDto(PositionTypeDto dto, @MappingTarget PositionType positionType);
 
-    PositionTypeResponseDto toResponseDto(position_type positionType);
+    PositionTypeResponseDto toResponseDto(PositionType positionType);
 }
