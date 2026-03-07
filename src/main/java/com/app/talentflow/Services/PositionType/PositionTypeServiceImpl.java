@@ -23,6 +23,7 @@ public class PositionTypeServiceImpl implements PositionTypeService{
 
     @Override
     public PositionTypeResponseDto createPositionType(PositionTypeDto positionTypeDto) {
+
         PositionType position = positionTypeMapper.toEntity(positionTypeDto);
 
         PositionType createdPosition = positionTypeRepository.save(position);

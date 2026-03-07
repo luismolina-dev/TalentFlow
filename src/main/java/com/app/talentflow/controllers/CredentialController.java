@@ -3,6 +3,7 @@ package com.app.talentflow.controllers;
 import com.app.talentflow.Services.Credential.CredentialService;
 import com.app.talentflow.dtos.Credential.CredentialDto;
 import com.app.talentflow.dtos.Credential.CredentialResponseDto;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ public class CredentialController {
     }
 
     @PostMapping("/")
-    public ResponseEntity<CredentialResponseDto> createCredential(@RequestBody CredentialDto credentialDto) {
+    public ResponseEntity<CredentialResponseDto> createCredential(@Valid @RequestBody CredentialDto credentialDto) {
         return new ResponseEntity<>(credentialService.createCredential(credentialDto), HttpStatus.CREATED);
     }
 

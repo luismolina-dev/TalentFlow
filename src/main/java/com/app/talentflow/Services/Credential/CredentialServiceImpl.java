@@ -4,7 +4,10 @@ import com.app.talentflow.Repositories.CredentialRepository;
 import com.app.talentflow.dtos.Credential.CredentialDto;
 import com.app.talentflow.dtos.Credential.CredentialResponseDto;
 import com.app.talentflow.entities.Credential;
+import com.app.talentflow.exceptions.ResourceAlreadyExists;
+import com.app.talentflow.exceptions.ResourceNotFound;
 import com.app.talentflow.mappers.CredentialMapper;
+import jakarta.validation.Valid;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Repository;
 
@@ -25,10 +28,10 @@ public class CredentialServiceImpl implements CredentialService {
     }
 
     @Override
-    public CredentialResponseDto createCredential(CredentialDto credentialDto) {
+    public CredentialResponseDto createCredential(@Valid CredentialDto credentialDto) {
 
         if (credentialRepository.existsByEmail(credentialDto.getEmail())){
-            throw new RuntimeException("Email already exists");
+            throw new ResourceAlreadyExists("The email " + credentialDto.getEmail() + " already exists");
         }
 
         Credential credential = credentialMapper.toEntity(credentialDto);
@@ -44,7 +47,7 @@ public class CredentialServiceImpl implements CredentialService {
     public CredentialResponseDto updateCredential(UUID id, CredentialDto credentialDto) {
 
         Credential credential = credentialRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFound("User with id " + id + " not found"));
 
         credentialMapper.updateCredentialFromDto(credentialDto, credential);
 
@@ -56,7 +59,7 @@ public class CredentialServiceImpl implements CredentialService {
     @Override
     public CredentialResponseDto getCredentialByEmail(String email) {
         Credential credential = credentialRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFound("User with email " + email + " not found"));
 
         return credentialMapper.toResponseDto(credential);
     }
@@ -69,7 +72,7 @@ public class CredentialServiceImpl implements CredentialService {
     @Override
     public void deleteCredential(UUID id) {
         if (!credentialRepository.existsById(id)){
-            throw new RuntimeException("User not found");
+            throw new ResourceNotFound("User with id " + id + " not found");
         }
 
         credentialRepository.deleteById(id);
